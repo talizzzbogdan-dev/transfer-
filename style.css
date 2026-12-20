@@ -371,70 +371,95 @@ html{scroll-padding-top:95px;scrollbar-gutter:stable}
 .ux-booking .field .field-error{color:#a12727;font-size:.81rem;font-weight:400;line-height:1.45}
 .ux-booking [aria-invalid="true"],.ux-booking [aria-invalid="true"]:focus{border-color:#a12727!important;box-shadow:0 0 0 2px #a1272717!important}
 
-
-/* VANTIER · Mobile rhythm — preserve section block padding independently of gutters. */
+/* Mobile refinement — consistent gutters and spacing, no fixed-height text areas. */
 @media(max-width:800px){
- :root{--mobile-gutter:clamp(20px,5.15vw,34px);--mobile-section-y:32px}
+ :root{--mobile-gutter:clamp(18px,4.8vw,28px)}
  .shell,.section.shell,.page-heading.shell{padding-inline:var(--mobile-gutter)}
- .section.shell{padding-block:var(--mobile-section-y)}
- .section.shell.tight{padding-block:20px 30px}
- .page-heading.shell{padding-block:30px 14px}
- .page-heading.shell+.section.tight.shell{padding-top:12px}
- .hero+.section.tight.shell{padding-block:20px 26px}
- .section.shell+.section.shell:not(.border-top):not(.faq-section){padding-top:12px}
- .section.border-top.shell,.section.faq-section.shell{padding-top:34px}
- .section.shell.process-section{padding-block:18px 30px}
- .section.shell:has(>.callout){padding-block:24px 32px}
- .section-title{margin-bottom:20px;gap:9px}
- .section-title p{line-height:1.55}
- .section h2{font-size:clamp(2.05rem,7.8vw,2.75rem);line-height:1.11;letter-spacing:-.025em}
- .section h3{font-size:clamp(1.7rem,6.3vw,2.15rem);line-height:1.14}
- .page-heading h1{margin-bottom:10px;overflow-wrap:normal}
- .page-heading p{line-height:1.55}
- .breadcrumbs{flex-wrap:wrap;gap:5px 8px;margin-bottom:12px}
+ .section{padding-block:36px}
+ .section.tight{padding-block:16px 8px}
+ .section-title{gap:10px;margin-bottom:20px}
+ .section-title h2,.split-copy h2,.callout h2,.faq-intro h2{font-size:clamp(2.15rem,6.6vw,3rem);line-height:1.08}
+ .section-title p,.split-copy p,.callout p{line-height:1.65}
+ .hero{display:flex;flex-direction:column;min-height:0;align-items:stretch}
+ .hero .shell{order:0;padding-block:28px 20px}
+ .hero:before{order:1;position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;aspect-ratio:2.05;background-size:cover;background-position:85% 58%;background-repeat:no-repeat}
+ .hero:after{display:none}
+ .hero h1{font-size:clamp(2.65rem,8.5vw,4.1rem);line-height:1.03}
+ .hero p{margin:12px 0 18px;font-size:1rem}
+ .hero-actions{gap:8px 16px}
+ .hero-actions .button{min-height:48px}
+ .page-heading{padding-block:28px 18px}
+ .page-heading h1{margin-bottom:12px}
+ .breadcrumbs{flex-wrap:wrap;gap:4px 8px;margin-bottom:14px}
+ .hero-inner{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+ .hero-inner .shell{padding-block:28px 22px;order:0}
+ .hero-inner:before{position:relative;inset:auto;order:1;z-index:0;width:100%;aspect-ratio:2.1;background:var(--bg) center/cover no-repeat}
+ .hero-inner:after{display:none}
+ .hero-inner .button{margin-top:18px}
+ .hero-inner p{margin-top:12px}
+ .fleet-grid,.service-grid{gap:16px}
+ .card-body,.car-card .card-body{padding:18px;gap:10px}
+ .card-body h3{line-height:1.12}
+ .car-meta{margin:2px 0;padding-block:11px;gap:6px 16px}
+ .car-actions{margin-top:4px;gap:8px}
  .split,.detail-grid{gap:22px}
  .split-copy{gap:14px}
- .split-copy .lead{font-size:1rem;line-height:1.65}
- .steps,.process-grid{gap:0}
- .steps article,.process-grid article{padding:17px 0 18px}
- .steps article:last-child,.process-grid article:last-child{padding-bottom:0}
- .steps p,.process-grid p{font-size:.95rem;line-height:1.55;margin-top:8px}
- .process-grid h3{margin-bottom:0}
- .service-grid,.fleet-grid{gap:16px}
- .service-card .card-body,.car-card .card-body{padding:18px;gap:10px}
- .card-body p{line-height:1.55}
- .class-name{font-size:1.18rem;line-height:1.25}
- .car-meta{padding-block:11px;margin:2px 0;gap:8px 18px}
- .car-actions,.service-actions{margin-top:3px;gap:10px}
- .demo-disclosure{line-height:1.5;margin-top:12px}
- .contact-box,.callout{padding:20px;gap:16px}
- .callout p{margin-top:9px;line-height:1.55}
+ .split-copy .demo-disclosure{margin-top:0}
+ .callout{padding:22px;gap:18px}
+ .callout .button{width:100%}
+ .process-section{padding-block:30px 12px}
  .faq-section{gap:20px}
- .faq-intro{gap:8px}
- .faq-item summary{padding-block:15px;min-height:54px}
- .faq-item p{margin-bottom:16px;line-height:1.6}
- .ux-booking{padding:clamp(16px,4.8vw,21px)}
- .book-head{margin-bottom:18px}
- .book-head h2{font-size:clamp(2rem,8vw,2.6rem);line-height:1.1;margin-bottom:7px}
- .book-progress{margin-bottom:16px;padding-bottom:12px}
- .book-step{gap:15px}
- .booking-page-shell .breadcrumbs{margin-bottom:16px}
- .mobile-action{padding-inline:max(var(--mobile-gutter),env(safe-area-inset-left)) max(var(--mobile-gutter),env(safe-area-inset-right))}
- .footer{padding-top:30px}
+ .footer{padding-top:32px}
  .footer-bottom{margin-top:24px;padding-top:16px}
+ .mobile-action{padding-inline:max(var(--mobile-gutter),env(safe-area-inset-left))}
+ .mobile-action .button{min-height:48px}
+ .ux-booking{padding:18px}
+ .book-head{margin-bottom:16px}
+ .book-head h2{font-size:clamp(2.15rem,7.1vw,2.7rem);margin-bottom:8px}
+ .book-head p{font-size:.92rem;line-height:1.5}
+ .book-progress{margin-bottom:16px;padding-bottom:12px}
+ .book-step{gap:14px}
+ .route-label-row{margin-bottom:-4px}
+ .booking-page-shell .breadcrumbs{margin-bottom:14px}
 }
 @media(max-width:500px){
- .section .callout>.button,.section .contact-box>.button,.section .split-copy>.button{width:100%;justify-self:stretch}
- .hero .shell{padding-top:24px}
- .hero-actions{gap:8px}
- .ux-route{gap:12px}
- .car-options{gap:10px}
- .car-actions .button{min-width:0}
+ .hero .shell{padding-block:25px 20px}
+ .hero:before{aspect-ratio:1.85;background-position:85% 58%}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:6px}
+ .hero-secondary{min-height:40px}
+ .hero-inner h1{font-size:clamp(2.55rem,9vw,3.8rem)}
+ .hero-inner:before{aspect-ratio:1.8}
+ .car-actions{display:grid;grid-template-columns:1fr 1fr}
+ .car-actions .button{min-width:0;padding-inline:8px}
+ .service-actions .button{padding-inline:16px}
+ .ux-booking .tabs button{font-size:.83rem;padding-inline:4px}
+ .ux-details,.ux-details:has(.duration-field:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ux-booking .field input[type="date"],.ux-booking .field input[type="time"]{max-width:100%;min-width:0}
+ .choose-car:not(.choose-auto){grid-template-columns:86px minmax(0,1fr) 20px}
+ .footer-grid{gap:24px 16px}
 }
 @media(max-width:360px){
- :root{--mobile-gutter:16px;--mobile-section-y:28px}
- .section.border-top.shell,.section.faq-section.shell{padding-top:30px}
+ .hero h1{font-size:clamp(2.45rem,9vw,3rem)}
+ .hero .shell{padding-block:24px 16px}
  .ux-booking{padding:14px 12px}
- .contact-box,.callout{padding:17px}
- .service-card .card-body,.car-card .card-body{padding:15px}
+ .book-head h2{font-size:2rem}
+ .ux-booking .tabs button{font-size:.73rem}
+ .ux-booking .field input[type="date"],.ux-booking .field input[type="time"]{padding-inline:7px}
+ .choose-car:not(.choose-auto){grid-template-columns:70px minmax(0,1fr) 20px}
+ .car-actions{grid-template-columns:1fr}
+ .callout{padding:18px}
 }
+
+/* VANTIER contacts and confirmed booking delivery. */
+.nav-phone{display:none!important;font-weight:700;white-space:nowrap;letter-spacing:-.02em}
+@media(min-width:1350px){.nav .nav-phone{display:inline-flex!important}}
+@media(max-width:800px){.nav .nav-phone{display:inline-flex!important;border-top:1px solid var(--line);margin-top:5px}}
+.phone-link{display:inline-block;font-weight:700;margin-top:12px;font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.contact-phone{font:700 clamp(1.45rem,3vw,2.1rem)/1.3 var(--sans);color:var(--cream);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;overflow-wrap:anywhere}
+.business-details{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px}
+.business-details h3{font-size:1.75rem}
+.business-details p{font-size:.94rem;line-height:1.65}
+.footer-bottom{flex-wrap:wrap}
+.lead-consent{display:flex;align-items:flex-start;gap:10px;font-size:.94rem;color:var(--cream);line-height:1.5;cursor:pointer}
+.lead-consent input{margin-top:4px;width:19px;height:19px;flex-shrink:0;accent-color:var(--accent)}
+.lead-status{padding:10px 0;overflow-wrap:anywhere}
