@@ -3,6 +3,7 @@ main = "cloudflare/index.js"
 compatibility_date = "2026-12-20"
 workers_dev = true
 preview_urls = false
+keep_vars = true
 
 [[ratelimits]]
 name = "BOOKING_RATE_LIMIT"
